@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelPro Studio | Ultra Final</title>
+<style>
+:root{
+  --primary:#00c3ff;
+  --secondary:#0077ff;
+  --background:#010101;
+  --card:#111111;
+  --text:#ffffff;
+  --text-soft:#cbd5f5;
+}
+[data-theme="light"]{
+  --primary:#0077ff;
+  --secondary:#00c3ff;
+  --background:#f0f4f8;
+  --card:#ffffff;
+  --text:#020617;
+  --text-soft:#334155;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Segoe UI',Arial,sans-serif;
+  background:var(--background);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:0.5s;
+  position:relative;
+}
+/* Fondo animado con partículas */
+.particle{
+  position:absolute;
+  border-radius:50%;
+  background:var(--primary);
+  opacity:0.6;
+  animation:float linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0);}
+  50%{opacity:0.6;}
+  100%{transform:translateY(-50vh) scale(1);}
+}
+body::before{
+  content:"";
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:linear-gradient(270deg,var(--primary),var(--secondary),#ff0080,#00c3ff);
+  background-size:800% 800%;
+  z-index:-2;
+  animation:gradientAnim 40s ease infinite;
+}
+@keyframes gradientAnim{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+/* Header con efecto 3D */
+header{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px 20px;
+  perspective:1000px;
+}
+header-inner{transition:transform .2s;}
+header h1{font-size:clamp(40px,6vw,64px);color:var(--primary);margin-bottom:10px;opacity:0;animation:fadeDown 1s ease forwards;}
+header p{font-size:20px;max-width:720px;margin:auto;color:var(--text-soft);opacity:0;animation:fadeUp 1s ease 0.3s forwards;}
+.btn{display:inline-block;margin-top:35px;padding:15px 42px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--background);text-decoration:none;border-radius:40px;font-weight:bold;font-size:17px;transition:.3s;opacity:0;animation:fadeUp 1s ease 0.6s forwards;}
+.btn:hover{transform:scale(1.1);box-shadow:0 0 25px var(--primary);}
+/* Sections */
+section{max-width:1100px;margin:60px auto;padding:70px 25px;background:var(--card);border-radius:22px;box-shadow:0 0 30px rgba(0,0,0,.5);opacity:0;transform:translateY(30px);transition:all .8s ease;perspective:800px;}
+section.visible{opacity:1;transform:translateY(0);}
+h2{text-align:center;color:var(--primary);margin-bottom:40px;font-size:34px;}
+.intro{text-align:center;max-width:780px;margin:auto;font-size:18px;color:var(--text-soft);}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;}
+.card{background:var(--background);padding:28px 22px;border-radius:18px;text-align:center;transition:.5s;transform:translateY(20px);opacity:0;border:1px solid #1e293b;box-shadow:0 0 15px rgba(0,0,0,0.3);}
+.card.show{transform:translateY(0);opacity:1;}
+.card strong{display:block;margin-bottom:8px;font-size:18px;color:var(--primary);}
+.card span{font-size:15px;color:var(--text-soft);}
+.card:hover{transform:translateY(-10px) scale(1.03) rotateX(5deg) rotateY(5deg);box-shadow:0 0 35px var(--primary);}
+/* Contact buttons */
+.contact a{display:inline-block;margin:15px;padding:12px 26px;border-radius:30px;border:1px solid var(--primary);color:var(--primary);text-decoration:none;font-weight:bold;transition:.3s;}
+.contact a:hover{background:var(--primary);color:var(--background);box-shadow:0 0 20px var(--primary);}
+/* Footer */
+footer{text-align:center;padding:35px 20px;background:var(--card);color:var(--text-soft);font-size:14px;}
+/* Theme toggle */
+#theme-toggle{position:fixed;top:20px;right:20px;background:var(--primary);color:var(--background);border:none;padding:12px 18px;border-radius:30px;cursor:pointer;transition:.3s;z-index:999;}
+#theme-toggle:hover{transform:scale(1.1);box-shadow:0 0 15px var(--primary);}
+/* Chatbot */
+#chatbot{position:fixed;bottom:20px;right:20px;width:60px;height:60px;border-radius:50%;background:var(--primary);color:var(--background);display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;box-shadow:0 0 15px var(--primary);z-index:998;}
+#chatbox{position:fixed;bottom:90px;right:20px;width:300px;background:var(--card);border-radius:20px;box-shadow:0 0 25px rgba(0,0,0,.5);padding:20px;display:none;flex-direction:column;gap:10px;z-index:999;}
+#chatbox input{padding:10px;border-radius:15px;border:1px solid #94a3b8;width:100%;}
+#chatbox button{padding:10px;border-radius:15px;border:none;background:var(--primary);color:var(--background);cursor:pointer;transition:.3s;}
+#chatbox button:hover{background:var(--secondary);}
+/* Animaciones */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+/* Chat bubbles */
+#chat-responses p{padding:8px 12px;border-radius:15px;margin:6px 0;max-width:85%;}
+.user-msg{background:#0077ff;color:#fff;align-self:flex-end;}
+.bot-msg{background:#111;color:#00c3ff;align-self:flex-start;}
+</style>
+</head>
+<body>
+
+<button id="theme-toggle">🌗</button>
+<div id="chatbot">💬</div>
+<div id="chatbox">
+  <p>¡Hola! ¿En qué podemos ayudarte?</p>
+  <input id="chat-input" type="text" placeholder="Escribe tu mensaje...">
+  <button id="send-btn">Enviar</button>
+  <div id="chat-responses"></div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <h1>PixelPro Studio</h1>
+    <p>Soluciones digitales profesionales para potenciar tu imagen, tus ideas y tus proyectos con creatividad, rapidez y calidad.</p>
+    <a class="btn" href="https://wa.me/573104207126">💬 Contáctanos por WhatsApp</a>
+  </div>
+</header>
+
+<section>
+  <h2>Sobre Nosotros</h2>
+  <p class="intro">En <strong>PixelPro Studio</strong> combinamos creatividad, tecnología e inteligencia artificial para ofrecer servicios digitales modernos, rápidos y de alto impacto visual.</p>
+</section>
+
+<section>
+  <h2>Servicios</h2>
+  <div class="grid">
+    <div class="card"><strong>📸 Mejora de fotos con IA</strong><span>Calidad HD, nitidez y color profesional</span></div>
+    <div class="card"><strong>🖼 Restauración de fotos antiguas</strong><span>Revive recuerdos con precisión</span></div>
+    <div class="card"><strong>✂ Fondos personalizados</strong><span>Eliminación y reemplazo profesional</span></div>
+    <div class="card"><strong>🎨 Diseño para redes sociales</strong><span>Post, historias y branding visual</span></div>
+    <div class="card"><strong>🎬 Edición de video corto</strong><span>Reels, TikTok y contenido dinámico</span></div>
+    <div class="card"><strong>📊 Presentaciones profesionales</strong><span>Impacto visual y claridad</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>¿Por qué elegirnos?</h2>
+  <div class="grid">
+    <div class="card"><strong>⚡ Entrega rápida</strong><span>Sin sacrificar calidad</span></div>
+    <div class="card"><strong>🎯 Resultados profesionales</strong><span>Estándar premium</span></div>
+    <div class="card"><strong>💬 Atención personalizada</strong><span>Trato directo y humano</span></div>
+    <div class="card"><strong>💳 Pago seguro</strong><span>Nequi disponible</span></div>
+  </div>
+</section>
+
+<section class="contact">
+  <h2>Contacto</h2>
+  <div style="text-align:center;">
+    <a href="https://wa.me/573104207126">📲 WhatsApp</a>
+    <a href="pago-nequi.html">💳 Pagar con Nequi</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 PixelPro Studio — Todos los derechos reservados
+</footer>
+
+<script>
+// Partículas
+for(let i=0;i<50;i++){
+  let p=document.createElement('div');
+  p.className='particle';
+  let size=Math.random()*5+2+'px';
+  p.style.width=size;
+  p.style.height=size;
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=10+Math.random()*20+'s';
+  document.body.appendChild(p);
+}
+
+// Tema toggle
+const themeBtn=document.getElementById('theme-toggle');
+const root=document.documentElement;
+if(localStorage.getItem('theme')) root.setAttribute('data-theme',localStorage.getItem('theme'));
+themeBtn.onclick=()=>{
+  if(root.getAttribute('data-theme')==='light'){root.removeAttribute('data-theme'); localStorage.removeItem('theme');}
+  else{root.setAttribute('data-theme','light'); localStorage.setItem('theme','light');}
+}
+
+// Scroll animations
+const sections=document.querySelectorAll('section');
+const cards=document.querySelectorAll('.card');
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});},{threshold:0.2});
+sections.forEach(sec=>observer.observe(sec));
+const cardObserver=new IntersectionObserver(entries=>{entries.forEach((entry,i)=>{if(entry.isIntersecting)setTimeout(()=>entry.target.classList.add('show'),i*150);});},{threshold:0.2});
+cards.forEach(card=>cardObserver.observe(card));
+
+// Efecto 3D cards y header
+document.addEventListener('mousemove', e=>{
+  const x=e.clientX/window.innerWidth-0.5;
+  const y=e.clientY/window.innerHeight-0.5;
+  document.querySelectorAll('.card').forEach(card=>{
+    card.style.transform=`translateY(-10px) scale(1.03) rotateX(${y*15}deg) rotateY(${x*15}deg)`;
+  });
+  const headerInner=document.querySelector('.header-inner');
+  if(headerInner) headerInner.style.transform=`rotateX(${y*10}deg) rotateY(${x*10}deg)`;
+});
+
+// Chatbot
+const chatbotEl=document.getElementById('chatbot');
+const chatbox=document.getElementById('chatbox');
+const input=document.getElementById('chat-input');
+const sendBtn=document.getElementById('send-btn');
+const chatRes=document.getElementById('chat-responses');
+chatbotEl.onclick=()=>{chatbox.style.display=chatbox.style.display==='flex'?'none':'flex';input.focus();};
+function addMessage(sender,text){
+  const p=document.createElement('p');
+  p.textContent=text;
+  p.className=sender==='user'?'user-msg':'bot-msg';
+  chatRes.appendChild(p);
+  chatRes.scrollTop=chatRes.scrollHeight;
+}
+function getResponse(msg){
+  msg=msg.toLowerCase();
+  if(msg.includes('servicios')) return 'Ofrecemos: mejora de fotos con IA, restauración de fotos, eliminación y cambio de fondos, diseño para redes sociales, edición de video y presentaciones profesionales.';
+  if(msg.includes('precio')) return 'Los precios dependen del servicio. Contáctanos por WhatsApp para una cotización personalizada.';
+  if(msg.includes('contacto')) return 'Puedes contactarnos por WhatsApp: 310 420 7126 o vía nuestra página de pagos por Nequi.';
+  if(msg.includes('horario')) return 'Nuestro horario es Lunes a Viernes, de 9:00 a 18:00.';
+  if(msg.includes('pago') || msg.includes('nequi')) return 'Aceptamos pagos seguros vía Nequi.';
+  return 'Lo siento, no entendí eso. 😅 Por favor intenta con "servicios", "precio", "contacto", "horario" o "pago".';
+}
+function handleMessage(msg){
+  if(!msg) return;
+  addMessage('user','Tú: '+msg);
+  input.value='';
+  input.disabled=true;
+  setTimeout(()=>{
+    addMessage('bot','PixelPro: '+getResponse(msg));
+    input.disabled=false;
+    input.focus();
+  },600);
+}
+sendBtn.onclick=()=>handleMessage(input.value.trim());
+input.addEventListener('keypress',e=>{if(e.key==='Enter') handleMessage(input.value.trim());});
+</script>
+
+</body>
+</html>
